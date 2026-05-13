@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0f172a;
+  --foreground: #f8fafc;
+}
+
+.light {
+  --background: #f0f9ff;
+  --foreground: #0f172a;
+}
+
+.dark {
+  --background: #020617;
+  --foreground: #f8fafc;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Animated weather backgrounds */
+.bg-gradient-sunny {
+  background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 30%, #7dd3fc 60%, #bae6fd 100%);
+}
+.bg-gradient-sunny-dark {
+  background: linear-gradient(135deg, #0c4a6e 0%, #075985 40%, #0369a1 70%, #0284c7 100%);
+}
+.bg-gradient-cloudy {
+  background: linear-gradient(135deg, #64748b 0%, #94a3b8 40%, #cbd5e1 70%, #e2e8f0 100%);
+}
+.bg-gradient-cloudy-dark {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #475569 100%);
+}
+.bg-gradient-rain {
+  background: linear-gradient(135deg, #475569 0%, #64748b 40%, #94a3b8 70%, #cbd5e1 100%);
+}
+.bg-gradient-rain-dark {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+}
+.bg-gradient-snow {
+  background: linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 50%, #cbd5e1 100%);
+}
+.bg-gradient-snow-dark {
+  background: linear-gradient(135deg, #334155 0%, #475569 50%, #64748b 100%);
+}
+.bg-gradient-storm {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 50%, #020617 100%);
+}
+.bg-gradient-default {
+  background: linear-gradient(135deg, #0c4a6e 0%, #0ea5e9 50%, #38bdf8 100%);
+}
+.bg-gradient-default-dark {
+  background: linear-gradient(135deg, #020617 0%, #0f172a 50%, #1e293b 100%);
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(20px, -20px) scale(1.05); }
+}
+.animate-float {
+  animation: float 15s ease-in-out infinite;
+}
+
+/* RTL support */
+[dir="rtl"] {
+  text-align: right;
+}
